@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the shift is by one decimal place and gives the digit one. At index one it gives four.",
+      "clause": "decimal-digit-index",
+      "conclusion": "The digit function gives the frozen manuscript’s zero-indexed decimal digits. The same formula is the upstream digit sequence specialized to ten and pi.",
+      "definitions": "Taking the natural floor after shifting the fractional part by i plus one decimal places makes the required digit the last integer digit. Remainder modulo ten selects that digit.",
+      "dependencies": "The computation uses Real.pi, Int.fract, the natural floor, natural exponents, and natural remainder from Mathlib.",
+      "hypotheses": "The base is ten and the argument is the fractional part of pi. The scaled fractional part is nonnegative, so the natural floor agrees with the ordinary floor.",
+      "nonvacuity": "Each natural index has a defined digit between zero and nine. The expansion of pi is unique because pi is irrational.",
+      "quantifiers": "The digit function is defined at every natural index i.",
+      "scope_and_credit": "Normal Numbers lines 54–61 define the same fractional digit convention. The integer part is removed by Int.fract.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one is included. For the upstream length zero, Fin 0 is empty and the unique word matches at every start. Its real frequency is one for every positive cutoff, which is the prescribed limit.",
+      "clause": "positive-block-length",
+      "conclusion": "All positive finite lengths in the manuscript are required by Lean.",
+      "definitions": "The same k supplies the block length, the Fin k offsets, and the exponent in the prescribed frequency.",
+      "dependencies": "This clause uses natural order and the finite type of offsets.",
+      "hypotheses": "The sole length condition is strict positivity.",
+      "nonvacuity": "Length one is admissible and the positive lengths are unbounded.",
+      "quantifiers": "Every natural k greater than zero is quantified.",
+      "scope_and_credit": "Normal Numbers lines 26–27 describe positive lengths. Its definition at lines 78–84 includes the automatic empty-word case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and nine are allowed. A function taking the value ten at any offset is outside the stated alphabet.",
+      "clause": "decimal-words",
+      "conclusion": "The allowed functions encode exactly the length-k words over the decimal alphabet.",
+      "definitions": "Fin k provides offsets zero through k minus one. Natural values less than ten are exactly the decimal digits.",
+      "dependencies": "This clause uses the bounded natural offset type Fin k and natural order.",
+      "hypotheses": "The bound applies to each position and permits repeated digits.",
+      "nonvacuity": "All ten digits can be chosen independently at each offset. Constant digit functions also give valid words for every positive k.",
+      "quantifiers": "For each positive k, the quantifier ranges over every word function on Fin k whose values are less than ten.",
+      "scope_and_credit": "The word type and alphabet match Normal Numbers lines 74–79 with base ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single digit zero, the two-digit word zero followed by one, and words consisting entirely of zeros are all admitted.",
+      "clause": "leading-zero",
+      "conclusion": "Frequencies for words beginning with zero are subject to the same limit as all other words.",
+      "definitions": "A word is represented by its digits at fixed offsets, so its length is retained when its first digit is zero.",
+      "dependencies": "Fin k supplies a first offset for positive k. Natural order allows zero under the digit bound.",
+      "hypotheses": "The pointwise bound ten holds at offset zero when the digit there is zero.",
+      "nonvacuity": "The constant zero function lies in the alphabet at every positive length.",
+      "quantifiers": "The word quantifier includes every word with zero at its first offset.",
+      "scope_and_credit": "Normal Numbers lines 74–82 allow every position to take any digit below the base, including the first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison uses i and the last uses i plus k minus one. For length one the predicate makes exactly one comparison.",
+      "clause": "matching-offsets",
+      "conclusion": "The predicate is equivalent to equality of the consecutive block and the selected word.",
+      "definitions": "Offset j is coerced to its natural value. The test compares the digit at i plus j with the word’s value at j.",
+      "dependencies": "The predicate uses the local digit function, the natural value of a Fin index, and natural equality.",
+      "hypotheses": "The same k and word are fixed for all candidate starts at a given cutoff.",
+      "nonvacuity": "For positive k each tested start has at least one required digit comparison.",
+      "quantifiers": "For each start i, equality is checked at every j in Fin k.",
+      "scope_and_credit": "Normal Numbers line 82 uses the same pointwise predicate with its upstream digit function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a run of three ones, the two starts of the word consisting of two ones both count if both starts lie below the cutoff. A block starting at n minus one can use digits beyond that start cutoff.",
+      "clause": "overlapping-starts",
+      "conclusion": "Two matching starts are counted separately even when their digit intervals overlap.",
+      "definitions": "Finset.range supplies each start once. The filter keeps it exactly when all offsets match, and card counts the retained starts.",
+      "dependencies": "This clause uses Finset.range, Finset.filter, and Finset.card, followed by the natural-to-real cast.",
+      "hypotheses": "The cutoff applies to the starting position. The digit function is defined at every offset used by a retained start.",
+      "nonvacuity": "The candidate set contains exactly n starts and grows without bound as n increases.",
+      "quantifiers": "For each natural cutoff n the filter examines all starts i from zero through n minus one.",
+      "scope_and_credit": "Normal Numbers lines 76–82 count positions below the cutoff with the same unrestricted overlap convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the totalized real quotient is zero. Changing a single initial term leaves the limit unchanged. For length one the required limit is one tenth.",
+      "clause": "natural-frequency",
+      "conclusion": "Convergence along the natural atTop filter to the real neighborhood filter is the displayed ordinary limit. Its value is one divided by ten to the power k.",
+      "definitions": "The numerator is the real cast of the match count. Dividing it by the real cast of n gives a real frequency sequence.",
+      "dependencies": "This clause uses real casts, division and powers, Filter.Tendsto, Filter.atTop, and nhds.",
+      "hypotheses": "For every positive n the denominator equals the number of candidate starts. The base is fixed at ten.",
+      "nonvacuity": "The natural atTop filter has arbitrarily large cutoffs. The prescribed frequency is positive for each finite k.",
+      "quantifiers": "After a word and its positive length are fixed, n tends to infinity through the natural numbers.",
+      "scope_and_credit": "Normal Numbers lines 74–84 use the same normalization, filter and value. The limit is over the unbounded sequence of all natural cutoffs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "692b6caa95457f0be676d871212b62678f24aefbc45a9f9e051163ea4ec59e46",
+  "repository": "lean4human/L4H-20261212-203809-2E91-DecimalNormalityOfPi",
+  "reviewer_operation": "site-review-Dc14AbCmOfCweZ5YamvZiRbIGbl_JnCP1jdA3Mdh5WM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "At Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, Normality of Mathematical Constants lines 39–44 records the conjecture as IsNormalInBase 10 applied to pi. The pinned digit definition in Normal Numbers lines 54–61 expands to the frozen zero-indexed fractional digit function. Lines 74–84 quantify every length and every admissible word, test all consecutive offsets at each start below the cutoff, and require convergence of the real count divided by the cutoff to the reciprocal of ten to the power of the length. At length zero the offset test holds at every start. The count then equals the cutoff, so every positive cutoff gives the required value one. The frozen restriction to positive lengths is therefore equivalent to the upstream quantification. All positive lengths, leading-zero words, and overlapping starts are preserved. The two frozen languages present this same proposition. Reitwiesner’s opening paragraph documents the 1949 decimal digit-statistics proposal. Bailey and coauthors’ sections 5–6 and Table 2 report a finite binary-prefix test. The citation record credits the pinned catalogue for recording the conjecture and leaves its historical proposer and original date unverified.",
+  "source_digest": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664",
+  "target_id": "proposition"
+}

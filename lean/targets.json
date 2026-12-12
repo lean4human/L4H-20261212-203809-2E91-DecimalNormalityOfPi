@@ -24,6 +24,30 @@
           "value": "目标固定了任意长度的十进制数字串所应具有的极限频率。证明或否证该命题即可回答圆周率在十进制下是否正规。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is the first fractional digit. Length one recovers single-digit frequencies. Overlapping matches and matches extending past the last candidate start are counted. The zero-cutoff value is immaterial to the limit, and the omitted empty word condition holds on the positive tail.",
+        "correspondence": {
+          "conclusion": "For every admissible word, the proportion of starts below n at which that word occurs tends to the reciprocal of ten to the power k as n tends to infinity through the natural numbers.",
+          "correspondence": "The frozen formula is the upstream predicate with base ten and pi substituted and the digit definition expanded. The upstream zero-length clause holds automatically because every start matches the empty word and its frequency is one at every positive cutoff.",
+          "definitions": "Digit i is obtained by taking the fractional part of pi, shifting it i plus one decimal places, taking the floor, and taking the remainder modulo ten. A match requires equality at each offset. The frequency is the real quotient of the number of matching starts by the number of candidate starts.",
+          "hypotheses": "The frozen statement ranges over positive lengths k and over functions from Fin k to the natural numbers with each value less than ten. The constant and the base are fixed to pi and ten.",
+          "reviewer": "site-review-Dc14AbCmOfCweZ5YamvZiRbIGbl_JnCP1jdA3Mdh5WM",
+          "scope": "The target captures whether pi is normal in base ten. The fixed catalogue labels this an open conjecture. Reitwiesner records the historical motivation for digit statistics, and Bailey and coauthors report finite binary tests.",
+          "source_statement": "Theorem pi_normal_base_ten at lines 39–44 of Normality of Mathematical Constants states the conjecture that pi is normal in base ten. Normal Numbers at lines 54–61 and 74–84 defines its digit sequence and block frequencies."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines its digit function locally. Its statement uses the real number pi, the fractional part, natural floor and remainder, finite-set counting, and ordinary filter convergence. The upstream source supplies the comparison definitions.",
+        "domains": "Digit indices and cutoff indices are natural numbers. Fin k supplies the k offsets starting at zero, and each word value lies between zero and nine. Frequencies are real numbers.",
+        "evidence": {
+          "audit_sha256": "cd1b948216b5860fab1ff33dca20763ca3b3eb194e2309127686a1323a1c1604",
+          "owner_pull_request": 1,
+          "proposal_sha256": "692b6caa95457f0be676d871212b62678f24aefbc45a9f9e051163ea4ec59e46"
+        },
+        "nonvacuity": "Every positive length admits ten to the power k distinct words, including the all-zero word. As the cutoff increases, the candidate set exhausts all natural starting positions. The limit has a positive prescribed value for each fixed length.",
+        "preparer": "site-publication-188ef9a5ff7ec5bf2629bbe9f8d26d5a73f8f4ec",
+        "reviewer": "site-review-Dc14AbCmOfCweZ5YamvZiRbIGbl_JnCP1jdA3Mdh5WM",
+        "source_sha256": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664",
+        "target_digest": "8a91600e341370d5e5ce72f3f22d8950da554c52c81300ce040b38d90a4aa51f"
+      },
       "source": {
         "authors": [
           "The Formal Conjectures Authors"
@@ -34,7 +58,7 @@
         "revision": "188ef9a5ff7ec5bf2629bbe9f8d26d5a73f8f4ec",
         "sha256": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a91600e341370d5e5ce72f3f22d8950da554c52c81300ce040b38d90a4aa51f"
     }
   }
