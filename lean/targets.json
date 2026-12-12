@@ -31,8 +31,8 @@
         "locator": "Normality of Mathematical Constants, lines 39–44, together with Normal Numbers, lines 54–84, in the fixed 12 December 2026 versions.",
         "path": "README.md",
         "prior_credit": "The Formal Conjectures Authors recorded this exact base-ten statement. Reitwiesner documented von Neumann’s 1949 proposal to study decimal digit statistics. Bailey and coauthors later reported a finite binary-prefix experiment. The first proposer of the full base-ten conjecture and the year of its proposal remain unverified.",
-        "revision": "def9ebbeb17a490ab1763299a9edba1f0ac5fb76",
-        "sha256": "74db97b7c22d7b732652caa15ce8e2543a1008a683f9ed581ed027c573dd051a"
+        "revision": "188ef9a5ff7ec5bf2629bbe9f8d26d5a73f8f4ec",
+        "sha256": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664"
       },
       "state": "preparing",
       "target_digest": "8a91600e341370d5e5ce72f3f22d8950da554c52c81300ce040b38d90a4aa51f"
