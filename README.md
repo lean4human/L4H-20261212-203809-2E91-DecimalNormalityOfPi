@@ -1,3 +1,21 @@
+# Decimal Normality of Pi
+
+## Original statement
+
+Let $d_i$ be the digit of $\pi$ at position $i$ after the decimal point, with positions numbered from zero. For every positive integer $k$ and every word $w\in\{0,\ldots,9\}^k$, does the following limit hold?
+
+$$\lim_{N\to\infty}\frac{\#\{\,i:0\le i<N,\ (d_i,\ldots,d_{i+k-1})=w\,\}}{N}=\frac{1}{10^k}.$$
+
+## Source or original work
+
+The Formal Conjectures Authors, Normality of Mathematical Constants. See the base-ten conjecture about pi in the version of 12 December 2026.
+
+## Definitions and assumptions
+
+Words may begin with zero. The count includes each matching starting position, including overlapping occurrences.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
