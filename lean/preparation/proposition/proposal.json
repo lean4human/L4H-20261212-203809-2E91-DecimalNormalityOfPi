@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d_i$ be the digit of $\\pi$ at position $i$ after the decimal point, with positions numbered from zero.",
+      "id": "decimal-digit-index",
+      "lean_fragment": "let digit : ℕ → ℕ := fun i =>\n  ⌊(10 : ℝ) ^ (i + 1) * Int.fract Real.pi⌋₊ % 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$",
+      "id": "positive-block-length",
+      "lean_fragment": "∀ (k : ℕ), 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every word $w\\in\\{0,\\ldots,9\\}^k$",
+      "id": "decimal-words",
+      "lean_fragment": "∀ w : Fin k → ℕ, (∀ j, w j < 10) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Words may begin with zero.",
+      "id": "leading-zero",
+      "lean_fragment": "∀ w : Fin k → ℕ, (∀ j, w j < 10) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(d_i,\\ldots,d_{i+k-1})=w",
+      "id": "matching-offsets",
+      "lean_fragment": "(fun i => ∀ j : Fin k, digit (i + (j : ℕ)) = w j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count includes each matching starting position, including overlapping occurrences.",
+      "id": "overlapping-starts",
+      "lean_fragment": "(((Finset.range n).filter\n        (fun i => ∀ j : Fin k, digit (i + (j : ℕ)) = w j)).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{N\\to\\infty}\\frac{\\#\\{\\,i:0\\le i<N,\\ (d_i,\\ldots,d_{i+k-1})=w\\,\\}}{N}=\\frac{1}{10^k}.$$",
+      "id": "natural-frequency",
+      "lean_fragment": "Filter.Tendsto\n    (fun n : ℕ =>\n      (((Finset.range n).filter\n        (fun i => ∀ j : Fin k, digit (i + (j : ℕ)) = w j)).card : ℝ) / (n : ℝ))\n    Filter.atTop\n    (nhds (1 / (10 : ℝ) ^ k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-188ef9a5ff7ec5bf2629bbe9f8d26d5a73f8f4ec",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies how to extract the decimal digits of pi and count each matching starting position. It asks for a limiting frequency for every positive block length and every decimal word, including words with leading zeros.",
+      "credit": "The Formal Conjectures authors recorded the base ten conjecture in the cited version. George Reitwiesner documented John von Neumann’s 1949 proposal to study decimal digit statistics. David Bailey and his coauthors tested a finite binary prefix. The original proposer and date of the full decimal conjecture remain unverified.",
+      "motivation": "The decimal digits of pi have been computed far beyond what can be inspected by hand. This conjecture asks whether every fixed block of digits settles at the frequency predicted by independent, uniformly chosen decimal digits.",
+      "statement": "Let $d_i$ be the digit of $\\pi$ at position $i$ after the decimal point, with positions numbered from zero. For every positive integer $k$ and every word $w\\in\\{0,\\ldots,9\\}^k$, does the following limit hold?\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{\\,i:0\\le i<N,\\ (d_i,\\ldots,d_{i+k-1})=w\\,\\}}{N}=\\frac{1}{10^k}.$$",
+      "title": "Decimal Normality of Pi"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确了如何取出圆周率的小数位，以及如何对每个匹配的起点计数。它询问任意正长度的每个十进制数字串是否具有指定的极限频率，并允许数字串以零开头。",
+      "credit": "Formal Conjectures 作者集体在所引版本中记录了十进制猜想。乔治·赖特维斯纳记载了约翰·冯·诺伊曼于一九四九年提出研究小数位分布的建议。戴维·贝利及其合作者检验了有限的二进制前缀。完整十进制猜想的最初提出者和提出年份仍待考证。",
+      "motivation": "人们已算出远超人工逐位检查范围的圆周率小数位。这个猜想问的是，每个固定数字串的频率是否都趋于独立、均匀地选取十进制数字时所预期的值。",
+      "statement": "设 $d_i$ 为 $\\pi$ 的十进制展开中小数点后从零开始编号的第 $i$ 位数字。对每个正整数 $k$ 和每个数字串 $w\\in\\{0,\\ldots,9\\}^k$，下列极限等式是否成立？\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{\\,i:0\\le i<N,\\ (d_i,\\ldots,d_{i+k-1})=w\\,\\}}{N}=\\frac{1}{10^k}.$$",
+      "title": "圆周率的十进制正规性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203809-2E91-DecimalNormalityOfPi",
+  "review_scope": {
+    "boundary_cases": "Index zero is the first fractional digit. Length one recovers single-digit frequencies. Overlapping matches and matches extending past the last candidate start are counted. The zero-cutoff value is immaterial to the limit, and the omitted empty word condition holds on the positive tail.",
+    "correspondence": {
+      "conclusion": "For every admissible word, the proportion of starts below n at which that word occurs tends to the reciprocal of ten to the power k as n tends to infinity through the natural numbers.",
+      "correspondence": "The frozen formula is the upstream predicate with base ten and pi substituted and the digit definition expanded. The upstream zero-length clause holds automatically because every start matches the empty word and its frequency is one at every positive cutoff.",
+      "definitions": "Digit i is obtained by taking the fractional part of pi, shifting it i plus one decimal places, taking the floor, and taking the remainder modulo ten. A match requires equality at each offset. The frequency is the real quotient of the number of matching starts by the number of candidate starts.",
+      "hypotheses": "The frozen statement ranges over positive lengths k and over functions from Fin k to the natural numbers with each value less than ten. The constant and the base are fixed to pi and ten.",
+      "reviewer": "site-review-Dc14AbCmOfCweZ5YamvZiRbIGbl_JnCP1jdA3Mdh5WM",
+      "scope": "The target captures whether pi is normal in base ten. The fixed catalogue labels this an open conjecture. Reitwiesner records the historical motivation for digit statistics, and Bailey and coauthors report finite binary tests.",
+      "source_statement": "Theorem pi_normal_base_ten at lines 39–44 of Normality of Mathematical Constants states the conjecture that pi is normal in base ten. Normal Numbers at lines 54–61 and 74–84 defines its digit sequence and block frequencies."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines its digit function locally. Its statement uses the real number pi, the fractional part, natural floor and remainder, finite-set counting, and ordinary filter convergence. The upstream source supplies the comparison definitions.",
+    "domains": "Digit indices and cutoff indices are natural numbers. Fin k supplies the k offsets starting at zero, and each word value lies between zero and nine. Frequencies are real numbers.",
+    "nonvacuity": "Every positive length admits ten to the power k distinct words, including the all-zero word. As the cutoff increases, the candidate set exhausts all natural starting positions. The limit has a positive prescribed value for each fixed length.",
+    "preparer": "site-publication-188ef9a5ff7ec5bf2629bbe9f8d26d5a73f8f4ec",
+    "reviewer": "site-review-Dc14AbCmOfCweZ5YamvZiRbIGbl_JnCP1jdA3Mdh5WM",
+    "source_sha256": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664",
+    "target_digest": "8a91600e341370d5e5ce72f3f22d8950da554c52c81300ce040b38d90a4aa51f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "The Formal Conjectures Authors"
+    ],
+    "locator": "Normality of Mathematical Constants, lines 39–44, together with Normal Numbers, lines 54–84, in the fixed 12 December 2026 versions.",
+    "path": "README.md",
+    "prior_credit": "The Formal Conjectures Authors recorded this exact base-ten statement. Reitwiesner documented von Neumann’s 1949 proposal to study decimal digit statistics. Bailey and coauthors later reported a finite binary-prefix experiment. The first proposer of the full base-ten conjecture and the year of its proposal remain unverified.",
+    "revision": "188ef9a5ff7ec5bf2629bbe9f8d26d5a73f8f4ec",
+    "sha256": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664"
+  },
+  "source_digest": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664",
+  "sources": {
+    "README.md": {
+      "sha256": "4a70e75847dc48b60898a661a76f78f7dd71f7c809d88582ad2dea4c2f35f664"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet digit : ℕ → ℕ := fun i =>\n  ⌊(10 : ℝ) ^ (i + 1) * Int.fract Real.pi⌋₊ % 10\n∀ (k : ℕ), 0 < k → ∀ w : Fin k → ℕ, (∀ j, w j < 10) →\n  Filter.Tendsto\n    (fun n : ℕ =>\n      (((Finset.range n).filter\n        (fun i => ∀ j : Fin k, digit (i + (j : ℕ)) = w j)).card : ℝ) / (n : ℝ))\n    Filter.atTop\n    (nhds (1 / (10 : ℝ) ^ k))\n)\n",
+    "state": "preparing",
+    "target_digest": "8a91600e341370d5e5ce72f3f22d8950da554c52c81300ce040b38d90a4aa51f"
+  },
+  "target_id": "proposition"
+}
